@@ -1,208 +1,18 @@
+@extends('layouts.public')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'Login Admin - DPRD Kota Bogor')
+@section('page-style', 'admin-login')
 
-    <title>Login Admin - DPRD Kota Bogor</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f7fc;
-            color: #174b7a;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .login-wrapper {
-            width: 100%;
-            max-width: 430px;
-            padding: 25px;
-        }
-
-        .login-card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 15px 40px rgba(23, 75, 122, 0.10);
-        }
-
-        /* LOGO DPRD */
-        .logo {
-            width: 85px;
-            height: 85px;
-            object-fit: contain;
-            background: white;
-            padding: 5px;
-            border-radius: 50%;
-            display: block;
-            margin: 0 auto 20px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 26px;
-            margin-bottom: 8px;
-            color: #174b7a;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #6d7d90;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #174b7a;
-        }
-
-        .input-wrapper {
-            position: relative;
-        }
-
-        input {
-            width: 100%;
-            height: 48px;
-            border: 1px solid #d5deea;
-            border-radius: 9px;
-            padding: 0 45px 0 14px;
-            font-size: 14px;
-            outline: none;
-            color: #333;
-        }
-
-        input:focus {
-            border-color: #174b7a;
-            box-shadow: 0 0 0 3px rgba(23, 75, 122, 0.08);
-        }
-
-        .eye-button {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6d7d90;
-        }
-
-        .eye-button:hover {
-            color: #174b7a;
-        }
-
-        .eye-icon {
-            width: 20px;
-            height: 20px;
-        }
-
-        .btn-login {
-            width: 100%;
-            height: 48px;
-            border: none;
-            border-radius: 9px;
-            background: #174b7a;
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-login:hover {
-            background: #123f68;
-        }
-
-        .error {
-            background: #ffecec;
-            color: #b42323;
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
-
-        .success {
-            background: #e9f8ef;
-            color: #16803c;
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
-
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 25px;
-            color: #174b7a;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .back:hover {
-            text-decoration: underline;
-        }
-
-        .footer {
-            text-align: center;
-            color: #8a98a8;
-            font-size: 12px;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 480px) {
-            .login-wrapper {
-                padding: 15px;
-            }
-
-            .login-card {
-                padding: 30px 22px;
-            }
-
-            h1 {
-                font-size: 23px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
+@section('content')
 <div class="login-wrapper">
 
     <div class="login-card">
 
         <!-- LOGO DPRD KOTA BOGOR -->
         <img
-            src="{{ asset('images/logo-dprd.jfif') }}"
+            src="{{ asset('images/logo-dprd.jpg') }}"
             alt="Logo DPRD Kota Bogor"
-            class="logo"
+            class="logo brand-logo"
         >
 
         <h1>Login Admin</h1>
@@ -367,6 +177,4 @@
         }
     }
 </script>
-
-</body>
-</html>
+@endsection

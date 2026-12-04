@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f7fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    background: white;
+    border-radius: 22px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+}
+
+.success {
+    width: 75px;
+    height: 75px;
+    background: #e8f5ee;
+    color: #21834b;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+h1 {
+    color: #123c69;
+    margin-top: 20px;
+    font-size: 28px;
+}
+
+.description {
+    color: #777;
+    margin-top: 10px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.registration-number {
+    margin: 25px 0;
+    background: #f4f7fb;
+    border: 1px dashed #b9c6d5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.registration-number p {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.registration-number strong {
+    color: #123c69;
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.detail {
+    text-align: left;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.row span:first-child {
+    color: #888;
+}
+
+.row span:last-child {
+    color: #333;
+    font-weight: bold;
+    text-align: right;
+}
+
+.button {
+    display: block;
+    margin-top: 25px;
+    background: #123c69;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: #0c2d50;
+}

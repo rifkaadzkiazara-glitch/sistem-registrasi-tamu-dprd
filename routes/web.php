@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,6 +6,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminTamuController;
 use App\Http\Controllers\AdminKunjunganController;
 use App\Http\Controllers\AdminDokumentasiController;
+use App\Support\RegistrasiQrCode;
+use Illuminate\Http\Request;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,9 +16,24 @@ use App\Http\Controllers\AdminDokumentasiController;
 */
 
 // Halaman utama
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function (Request $request) {
+    $qrUrl = RegistrasiQrCode::targetUrl($request);
+
+    return view('welcome', [
+        'qrUrl' => $qrUrl,
+        'qrCodeDataUri' => RegistrasiQrCode::dataUri($qrUrl),
+    ]);
 })->name('home');
+
+// QR Code menuju halaman registrasi
+Route::get('/registrasi/qrcode', function (Request $request) {
+    $qrUrl = RegistrasiQrCode::targetUrl($request);
+
+    return response(RegistrasiQrCode::svg($qrUrl), 200, [
+        'Content-Type' => 'image/svg+xml',
+        'Cache-Control' => 'no-cache, must-revalidate',
+    ]);
+})->name('registrasi.qrcode');
 
 // Form registrasi
 Route::get('/registrasi', [RegistrasiController::class, 'create'])
@@ -58,6 +74,10 @@ Route::get('/admin/rekap', [AdminController::class, 'rekap'])
 Route::get('/admin/rekap/pdf', [AdminController::class, 'downloadRekapPdf'])
     ->name('admin.rekap.pdf');
 
+// Download rekap kunjungan CSV
+Route::get('/admin/rekap/csv', [AdminController::class, 'downloadRekapCsv'])
+    ->name('admin.rekap.csv');
+
 
 /*
 |--------------------------------------------------------------------------
@@ -94,6 +114,14 @@ Route::post('/admin/kunjungan/{id}/terlaksana', [AdminKunjunganController::class
 // Halaman dokumentasi
 Route::get('/admin/dokumentasi', [AdminDokumentasiController::class, 'index'])
     ->name('admin.dokumentasi');
+
+// Download dokumentasi PDF
+Route::get('/admin/dokumentasi/pdf', [AdminDokumentasiController::class, 'downloadPdf'])
+    ->name('admin.dokumentasi.pdf');
+
+// Download dokumentasi CSV
+Route::get('/admin/dokumentasi/csv', [AdminDokumentasiController::class, 'downloadCsv'])
+    ->name('admin.dokumentasi.csv');
 
 // Upload dokumentasi
 Route::post('/admin/dokumentasi', [AdminDokumentasiController::class, 'store'])
