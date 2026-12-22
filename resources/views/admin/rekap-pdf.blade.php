@@ -87,12 +87,16 @@
 <body>
 
     <div class="header">
+        <img src="data:image/jpeg;base64,{{ base64_encode(file_get_contents(public_path('images/logo-dprd.jpg'))) }}" alt="Logo DPRD Kota Bogor" width="64" height="64" style="margin-bottom: 8px;">
         <h2>DEWAN PERWAKILAN RAKYAT DAERAH</h2>
         <h3>KOTA BOGOR</h3>
         <p>LAPORAN REKAPITULASI KUNJUNGAN TAMU</p>
     </div>
 
     <div class="info">
+        <strong>Periode:</strong>
+        {{ $periodeLabel ?? 'Semua Periode' }}
+        <br>
         <strong>Total Kunjungan:</strong>
         {{ $kunjungans->count() }} kunjungan
         <br>
@@ -123,7 +127,7 @@
                     <td>{{ $kunjungan->tamu->nama ?? '-' }}</td>
                     <td>{{ $kunjungan->tamu->instansi ?? '-' }}</td>
                     <td>{{ $kunjungan->tamu->no_hp ?? '-' }}</td>
-                    <td>{{ $kunjungan->tanggal ?? '-' }}</td>
+                    <td>{{ $kunjungan->tanggal ? \Carbon\Carbon::parse($kunjungan->tanggal)->format('d-m-Y') : '-' }}</td>
                     <td>{{ $kunjungan->jam_registrasi ?? '-' }}</td>
                     <td>{{ $kunjungan->keperluan ?? '-' }}</td>
                     <td>{{ $kunjungan->tujuan ?? '-' }}</td>

@@ -1,0 +1,134 @@
+/* Ukuran bersama untuk seluruh halaman aplikasi. */
+:root {
+    --logo-size: 64px;
+    --text-base: 14px;
+    --text-small: 12px;
+    --text-title: 28px;
+    --text-section: 20px;
+}
+.app-ui { font-family: Arial, Helvetica, sans-serif; font-size: var(--text-base); line-height: 1.5; }
+.app-ui .brand-logo {
+    display: block;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    min-width: var(--logo-size);
+    max-width: var(--logo-size);
+    flex: 0 0 var(--logo-size);
+    object-fit: contain;
+    box-sizing: border-box;
+    padding: 4px;
+    background: white;
+    border-radius: 50%;
+}
+.app-ui h1 { font-size: var(--text-title); line-height: 1.25; }
+.app-ui h2 { font-size: var(--text-section); line-height: 1.35; }
+.app-ui h3 { font-size: 16px; line-height: 1.4; }
+.app-ui .sidebar h2, .app-ui .logo h2 { font-size: 18px; }
+.app-ui .brand h3, .app-ui .brand-text h3 { font-size: 16px; }
+.app-ui .brand p, .app-ui .brand-text p,
+.app-ui .sidebar .subtitle, .app-ui .sidebar .logo p,
+.app-ui .menu-title, .app-ui .menu-label { font-size: var(--text-small); }
+.app-ui p, .app-ui .description, .app-ui .subtitle,
+.app-ui label, .app-ui .menu, .app-ui .menu a,
+.app-ui .sidebar a, .app-ui .row,
+.app-ui input, .app-ui select, .app-ui textarea,
+.app-ui button, .app-ui .btn, .app-ui table th, .app-ui table td {
+    font-family: inherit;
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+.app-ui input, .app-ui select, .app-ui textarea { min-height: 44px; }
+.app-ui small, .app-ui .hint, .app-ui .help-text { font-size: var(--text-small); }
+@media (max-width: 650px) {
+    .app-ui h1 { font-size: 24px; }
+    .app-ui h2 { font-size: 18px; }
+    /* Menghindari zoom otomatis saat mengisi form di perangkat seluler. */
+    .app-ui input, .app-ui select, .app-ui textarea { font-size: 16px; }
+}
+@media print {
+    .app-ui { font-size: 11px; }
+    .app-ui table th, .app-ui table td { font-size: 10px; }
+}
+
+/* Palet navigasi yang sama untuk seluruh sidebar admin. */
+:root {
+    --menu-blue: #174878;
+    --menu-hover: #235d92;
+    --menu-text: #ffffff;
+    --menu-muted: #c5d8eb;
+}
+.app-ui .sidebar {
+    background: var(--menu-blue);
+    color: var(--menu-text);
+}
+.app-ui .sidebar a {
+    color: var(--menu-text);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+.app-ui .sidebar a:hover,
+.app-ui .sidebar a:focus-visible {
+    background: var(--menu-hover);
+    color: var(--menu-text);
+}
+.app-ui .sidebar a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+.app-ui .sidebar a.active,
+.app-ui .sidebar a.active:hover,
+.app-ui .sidebar a.active:focus-visible {
+    background: white;
+    color: var(--menu-blue);
+    font-weight: bold;
+}
+.app-ui .sidebar .menu-title,
+.app-ui .sidebar .menu-label { color: var(--menu-muted); }
+
+/* Peran teks yang dipakai halaman Dokumentasi dan Data Kunjungan. */
+.app-ui .sidebar-title { font-size: 18px; line-height: 1.35; font-weight: 700; }
+.app-ui .sidebar-subtitle { font-size: var(--text-small); line-height: 1.5; }
+.app-ui .admin-badge, .app-ui .admin,
+.app-ui .alert, .app-ui .error, .app-ui .success {
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+.app-ui .content h1 { font-size: var(--text-title); font-weight: 700; line-height: 1.25; }
+.app-ui .content h2 { font-size: var(--text-section); font-weight: 700; line-height: 1.35; }
+.app-ui .content h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.app-ui .content label, .app-ui .content th { font-weight: 700; }
+.app-ui .content button, .app-ui .content .btn { font-weight: 700; }
+.app-ui .status, .app-ui .small { font-size: var(--text-small); line-height: 1.5; }
+@media (max-width: 650px) {
+    .app-ui .content h1 { font-size: 24px; }
+    .app-ui .content h2 { font-size: 18px; }
+}
+@media print {
+    .app-ui .content table th, .app-ui .content table td { font-size: 10px; }
+}
+
+.app-ui .sidebar .line {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 25px 0;
+}
+.app-ui .sidebar-title, .app-ui .sidebar-subtitle { text-align: center; }
+.app-ui .sidebar-subtitle { margin-top: 5px; }
+.app-ui .sidebar .menu-title,
+.app-ui .sidebar .menu-label {
+    margin: 0 12px 10px;
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: normal;
+    opacity: 1;
+    color: var(--menu-muted);
+}
+
+/* Identitas publik yang sama pada beranda dan form registrasi. */
+.app-ui .navbar { height: auto; min-height: 88px; padding: 12px 8%; }
+.app-ui .public-brand { display: flex; align-items: center; gap: 12px; color: #123c69; text-decoration: none; }
+.app-ui .public-brand p { color: #6c7f95; margin-top: 3px; }
+@media (max-width: 650px) {
+    .app-ui .navbar { padding: 12px 6%; }
+}
